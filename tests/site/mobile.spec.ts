@@ -36,10 +36,14 @@ test.describe('Portfolio · mobile', () => {
       const link = portfolio.navLink(id);
       await link.scrollIntoViewIfNeeded();
       const box = await link.boundingBox();
-      expect(box!.height, `tap target height of "${id}"`).toBeGreaterThanOrEqual(20);
+      // WCAG 2.2 AA, 2.5.8 Target Size (Minimum): at least 24 × 24 CSS px.
+      expect(box!.height, `tap target height of "${id}"`).toBeGreaterThanOrEqual(24);
       await link.tap();
       await expect(page).toHaveURL(new RegExp(`#${id}$`));
       await expect(portfolio.section(id)).toBeInViewport();
+      const header = await portfolio.header.boundingBox();
+      const title = await portfolio.section(id).getByRole('heading', { level: 2 }).boundingBox();
+      expect(title!.y, `title of #${id} below the sticky header`).toBeGreaterThanOrEqual(header!.y + header!.height - 1);
     }
   });
 });

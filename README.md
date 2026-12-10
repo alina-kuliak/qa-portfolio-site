@@ -27,10 +27,12 @@ Every spec runs on the English and the Ukrainian page; mobile specs run on a Pix
 | Smoke | `tests/site/smoke.spec.ts` | HTTP 200, title, `<html lang>`, name in h1, styles applied, no console errors; 4 stats, cards 01–06 with one accent |
 | Language | `language.spec.ts` | both languages in the switcher, current one marked, switching opens the translation with the same structure, `hreflang` alternates |
 | Navigation and links | `navigation.spec.ts` | every menu item scrolls to its section below the sticky header, every anchor has a target, external links open safely, CV downloads as PDF, assets load |
-| Mobile | `mobile.spec.ts` | no horizontal scroll, one-column layout, menu items can be tapped |
+| Mobile | `mobile.spec.ts` | no horizontal scroll, one-column layout, menu items are at least 24 px tall and land below the sticky header |
 | Accessibility | `accessibility.spec.ts` | axe-core with WCAG 2.1 AA rules (contrast included), one h1 and no skipped heading levels, alt text, skip link |
 
-The accessibility test found a real issue on the first run: the logo's accessible name did not contain its visible text "AK" (`label-content-name-mismatch`). Fixed in the markup.
+Two real issues the tests found and I fixed:
+- the logo's accessible name did not contain its visible text "AK" (axe, `label-content-name-mismatch`);
+- on Linux fonts the mobile menu links were 18 px tall, below the 24 px minimum of WCAG 2.2 (2.5.8 Target Size). Windows rendered them taller, so only CI caught it.
 
 ## How it is built
 
