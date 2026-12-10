@@ -1,0 +1,50 @@
+/**
+ * Expected content of the portfolio site (site/), per locale.
+ * Specs never inline text: the same spec runs on the English and the Ukrainian page.
+ */
+import type { Locale } from '../i18n/catalog';
+
+export const SECTION_IDS = ['skills', 'experience', 'projects', 'contact'] as const;
+export type SectionId = (typeof SECTION_IDS)[number];
+
+export interface SiteStrings {
+  path: string;
+  htmlLang: string;
+  titleIncludes: string;
+  ownerName: string;
+  nav: Record<SectionId, string>;
+  downloadCv: string;
+  /** Number of the card highlighted with the accent colour. */
+  accentCard: string;
+}
+
+export const CV_PATH = '/assets/Alina_Kuliak_QA_CV.pdf';
+export const CV_FILE_NAME = 'Alina_Kuliak_QA_CV.pdf';
+export const CARD_NUMBERS = ['01', '02', '03', '04', '05', '06'];
+export const STATS_COUNT = 4;
+
+export const SOCIAL = {
+  linkedin: 'https://www.linkedin.com/in/alina-kuliak',
+  github: 'https://github.com/alina-kuliak',
+} as const;
+
+export const siteCatalog: Record<Locale, SiteStrings> = {
+  en: {
+    path: '/',
+    htmlLang: 'en',
+    titleIncludes: 'Alina Kuliak',
+    ownerName: 'Alina Kuliak',
+    nav: { skills: 'Skills', experience: 'Experience', projects: 'Projects', contact: 'Contact' },
+    downloadCv: 'Download CV',
+    accentCard: '04',
+  },
+  uk: {
+    path: '/uk/',
+    htmlLang: 'uk',
+    titleIncludes: 'Аліна Куляк',
+    ownerName: 'Аліна Куляк',
+    nav: { skills: 'Навички', experience: 'Досвід', projects: 'Проєкти', contact: 'Контакти' },
+    downloadCv: 'Завантажити CV',
+    accentCard: '04',
+  },
+};

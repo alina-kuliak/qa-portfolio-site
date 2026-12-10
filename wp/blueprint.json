@@ -1,0 +1,14 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "preferredVersions": { "php": "8.3", "wp": "latest" },
+  "steps": [
+    { "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "polylang" } },
+    { "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "contact-form-7" } },
+    {
+      "step": "setSiteOptions",
+      "options": { "blogname": "Alina Kuliak", "blogdescription": "QA Engineer" }
+    },
+    { "step": "runPHP", "code": "<?php ob_start(); try { require '/demo-seed/seed.php'; } catch (Throwable $e) { echo 'SEED ERROR: ' . $e; } file_put_contents('/demo-seed/seed.log', ob_get_clean());" },
+    { "step": "runPHP", "code": "<?php ob_start(); try { require '/demo-seed/refresh.php'; } catch (Throwable $e) { echo 'REFRESH ERROR: ' . $e; } file_put_contents('/demo-seed/seed.log', ob_get_clean(), FILE_APPEND);" }
+  ]
+}
