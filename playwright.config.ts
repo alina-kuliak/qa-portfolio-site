@@ -24,7 +24,7 @@ export default defineConfig({
   timeout: 30_000,
   expect: { timeout: 7_000 },
   reporter: [
-    ['list'],
+    process.env.CI ? ['github'] : ['list'],
     ['html', { open: 'never' }],
     ['./reporters/testrail-reporter.ts'],
   ],

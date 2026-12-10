@@ -15,7 +15,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   timeout: 20_000,
   expect: { timeout: 5_000 },
-  reporter: [['list'], ['html', { open: 'never', outputFolder: 'playwright-report/site' }], ['./reporters/testrail-reporter.ts']],
+  reporter: [process.env.CI ? ['github'] : ['list'], ['html', { open: 'never', outputFolder: 'playwright-report/site' }], ['./reporters/testrail-reporter.ts']],
   outputDir: 'test-results/site',
   use: { baseURL, trace: 'retain-on-failure', screenshot: 'only-on-failure' },
   projects: [
