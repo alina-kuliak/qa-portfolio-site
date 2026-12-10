@@ -25,7 +25,7 @@ test.describe('Portfolio · accessibility', () => {
     expect(skipped, 'skipped heading levels').toEqual([]);
   });
 
-  test('images have alt text and decorative initials are hidden from screen readers', async ({ portfolio, page }) => {
+  test('images have alt text, the portrait is named and actually loads', async ({ portfolio, strings, page }) => {
     caseId({ en: 'C3403', uk: 'C4403' });
 
     await portfolio.open();
@@ -33,7 +33,10 @@ test.describe('Portfolio · accessibility', () => {
     for (const img of await page.locator('img').all()) {
       await expect(img).toHaveAttribute('alt', /\S/);
     }
-    await expect(portfolio.portrait.locator('.initials:not([aria-hidden="true"])')).toHaveCount(0);
+    const photo = portfolio.portrait.getByRole('img', { name: strings.ownerName });
+    await expect(photo).toBeVisible();
+    // A broken src still renders the alt text, so check the decoded size too.
+    expect(await photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
   });
 
   test('skip link moves focus to the main content', async ({ portfolio, page }) => {

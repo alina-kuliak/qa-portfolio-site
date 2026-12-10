@@ -29,7 +29,7 @@ test.describe('Portfolio · language', () => {
     };
     await portfolio.languageLink(other).click();
 
-    await expect(page).toHaveURL(new RegExp(`${siteCatalog[other].path}$`));
+    await expect(page).toHaveURL(portfolio.urlOf(other));
     await expect(page.locator('html')).toHaveAttribute('lang', siteCatalog[other].htmlLang);
     await expect(portfolio.heading).toContainText(siteCatalog[other].ownerName);
     await expect(page.locator('main section')).toHaveCount(counts.sections);
@@ -45,7 +45,7 @@ test.describe('Portfolio · language', () => {
 
     for (const locale of LOCALES) {
       const href = await page.locator(`link[rel="alternate"][hreflang="${locale}"]`).getAttribute('href');
-      expect(new URL(href!).pathname, `hreflang=${locale}`).toBe(siteCatalog[locale].path);
+      expect(new URL(href!).pathname, `hreflang=${locale}`).toBe(siteCatalog[locale].canonicalPath);
     }
     await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveCount(1);
   });

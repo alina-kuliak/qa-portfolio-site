@@ -8,7 +8,10 @@ export const SECTION_IDS = ['skills', 'experience', 'projects', 'contact'] as co
 export type SectionId = (typeof SECTION_IDS)[number];
 
 export interface SiteStrings {
+  /** Relative to the site root, so the same specs work on a subpath (GitHub Pages) or a domain. */
   path: string;
+  /** Path in the canonical / hreflang URLs on the production domain. */
+  canonicalPath: string;
   htmlLang: string;
   titleIncludes: string;
   ownerName: string;
@@ -18,7 +21,7 @@ export interface SiteStrings {
   accentCard: string;
 }
 
-export const CV_PATH = '/assets/Alina_Kuliak_QA_CV.pdf';
+export const CV_PATH = 'assets/Alina_Kuliak_QA_CV.pdf';
 export const CV_FILE_NAME = 'Alina_Kuliak_QA_CV.pdf';
 export const CARD_NUMBERS = ['01', '02', '03', '04', '05', '06'];
 export const STATS_COUNT = 4;
@@ -30,7 +33,8 @@ export const SOCIAL = {
 
 export const siteCatalog: Record<Locale, SiteStrings> = {
   en: {
-    path: '/',
+    path: './',
+    canonicalPath: '/',
     htmlLang: 'en',
     titleIncludes: 'Alina Kuliak',
     ownerName: 'Alina Kuliak',
@@ -39,7 +43,8 @@ export const siteCatalog: Record<Locale, SiteStrings> = {
     accentCard: '04',
   },
   uk: {
-    path: '/uk/',
+    path: 'uk/',
+    canonicalPath: '/uk/',
     htmlLang: 'uk',
     titleIncludes: 'Аліна Куляк',
     ownerName: 'Аліна Куляк',

@@ -5,7 +5,8 @@ import type { Locale } from './lib/i18n/catalog';
  * Portfolio site (site/): static HTML, so it gets its own config and a tiny local server
  * instead of waiting for WordPress. SITE_URL points the same specs at a deployed copy.
  */
-const baseURL = process.env.SITE_URL ?? 'http://127.0.0.1:9500';
+// Trailing slash matters: relative paths in the catalog resolve against it.
+const baseURL = `${(process.env.SITE_URL ?? 'http://127.0.0.1:9500').replace(/\/+$/, '')}/`;
 const locales: Locale[] = ['en', 'uk'];
 
 export default defineConfig({

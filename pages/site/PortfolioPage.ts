@@ -1,4 +1,4 @@
-import { expect, type Locator, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import type { Locale } from '../../lib/i18n/catalog';
 import { siteCatalog, type SectionId, type SiteStrings } from '../../lib/site/catalog';
 
@@ -37,6 +37,11 @@ export class PortfolioPage {
     const path = siteCatalog[locale].path;
     const response = await this.page.goto(path);
     expect(response?.status(), `HTTP status of ${path}`).toBe(200);
+  }
+
+  /** Absolute URL of a language version, resolved against the configured baseURL. */
+  urlOf(locale: Locale): string {
+    return new URL(siteCatalog[locale].path, test.info().project.use.baseURL).href;
   }
 
   navLink(id: SectionId): Locator {
