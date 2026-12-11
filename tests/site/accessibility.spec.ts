@@ -5,6 +5,10 @@ import { expect, test } from './fixtures';
 test.describe('Portfolio · accessibility', () => {
   test('no WCAG 2.1 AA violations (axe), including colour contrast', async ({ portfolio, page }) => {
     caseId({ en: 'C3401', uk: 'C4401' });
+    // Check the page in its final state: with reduced motion every scroll-reveal block is shown at once.
+    // Otherwise axe skips blocks still hidden below the fold, or catches one mid-fade and reports
+    // contrast of half-transparent text.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
 
     await portfolio.open();
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();

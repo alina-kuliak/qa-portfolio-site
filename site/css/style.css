@@ -119,9 +119,11 @@ body::before {
 .stats li:hover { border-color: rgba(77, 141, 255, 0.55); transform: translateY(-3px); }
 .stats li::before { content: ""; position: absolute; right: 1rem; top: 1rem; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: rgba(77, 141, 255, 0.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%234d8dff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 65% no-repeat; }
 /* Bars are full without JS; with JS they grow in when the stats scroll into view. */
-.stats li::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: var(--fill, 100%); background: linear-gradient(90deg, var(--accent-strong), var(--accent)); box-shadow: 0 0 12px var(--accent); transform-origin: left; transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s; }
+.stats li::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: var(--fill, 100%); background: linear-gradient(90deg, var(--accent-strong), var(--accent)); box-shadow: 0 0 12px var(--accent); transform-origin: left; }
+/* Transition only on the way in: main.js adds .js after the first paint, so a transition on the
+   hidden state would animate the content out (1 → 0) on every page load. */
 .js .stats li::after { transform: scaleX(0); }
-.js .stats.in li::after { transform: scaleX(1); }
+.js .stats.in li::after { transform: scaleX(1); transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s; }
 .stats strong { display: block; font-size: 2.1rem; line-height: 1.1; color: var(--text); font-variant-numeric: tabular-nums; margin-bottom: 0.25rem; }
 .stats span { color: var(--muted); font-size: 0.9rem; }
 
@@ -197,8 +199,9 @@ section { padding: 5rem 0; position: relative; }
 .site-footer .container { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 
 /* Reveal on scroll (only when JS is on) */
-.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.js .reveal.in { opacity: 1; transform: none; }
+/* Hide instantly, animate only the reveal (see the stats bars above). */
+.js .reveal { opacity: 0; transform: translateY(24px); }
+.js .reveal.in { opacity: 1; transform: none; transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {

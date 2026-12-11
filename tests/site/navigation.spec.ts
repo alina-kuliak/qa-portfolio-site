@@ -85,8 +85,8 @@ test.describe('Portfolio · navigation and links', () => {
 
     await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveCount(1);
     await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveCount(1);
-    const urls = await page.locator('link[rel="stylesheet"], link[rel="icon"], link[rel="apple-touch-icon"], img[src], a[download]').evaluateAll((els) =>
-      els.map((el) => (el as HTMLLinkElement).href || (el as HTMLImageElement).src),
+    const urls = await page.locator('link[rel="stylesheet"], link[rel="icon"], link[rel="apple-touch-icon"], script[src], img[src], a[download]').evaluateAll((els) =>
+      els.map((el) => (el as HTMLLinkElement).href || (el as HTMLImageElement | HTMLScriptElement).src),
     );
     for (const url of new Set(urls)) {
       expect((await request.get(url)).status(), url).toBe(200);

@@ -1,5 +1,5 @@
 // Portfolio site: decorative motion on top of a page that works without JavaScript.
-// Loaded with defer, after three.min.js (also deferred), so the DOM and THREE are ready.
+// Loaded with defer, after js/vendor/three.min.js (Three.js r128, MIT, also deferred), so the DOM and THREE are ready.
 document.documentElement.classList.add('js');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
