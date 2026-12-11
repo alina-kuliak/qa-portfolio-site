@@ -140,15 +140,15 @@ $pages = array();
 
 $pages['home'] = $pair('page',
 	array('Home', 'home',
-		$p('<strong>QA Engineer (Manual + Automation)</strong> · Bratislava, Slovakia / Chernivtsi, Ukraine · remote')
+		$p('<strong>QA Engineer (Manual + Automation)</strong> · Bratislava, Slovakia · remote')
 		. $p('I test an EdTech platform for teachers, pupils and schools, a dealer sales platform and a bilingual WordPress marketing site. I cover the whole cycle: requirement analysis, test design in TestRail, cross-device testing, release regression and production checks.')
-		. $p('I write Playwright + TypeScript UI tests integrated with TestRail and CI, and use AI agents to speed up test writing, review and reporting. Before IT I spent 3 years in industrial quality control for Audi and Land Rover suppliers.')
+		. $p('I write Playwright + TypeScript UI tests integrated with TestRail and CI, and use AI agents to speed up test writing, review and reporting. Before IT I spent over two years in industrial quality control for Audi and Land Rover suppliers.')
 		. $h2('Skills')
 		. $ul(array(
 			'Functional, regression, smoke and exploratory testing',
 			'Cross-browser and cross-device testing (iOS Safari, Android, emulation)',
 			'Localization and i18n (UA/EN)',
-			'API testing: REST, GraphQL, Postman',
+			'API testing: REST, Postman',
 			'Playwright, TypeScript, Page Object Model',
 			'Jira, TestRail (incl. API), Confluence',
 			'SQL, DBeaver, Chrome DevTools, Git, GitHub Actions',
@@ -156,15 +156,15 @@ $pages['home'] = $pair('page',
 		. $p('This site is also a test object: its Playwright tests run on every change. ' . $link($github, 'Source code on GitHub') . '.')
 	),
 	array('Головна', 'golovna',
-		$p('<strong>QA-інженерка (Manual + Automation)</strong> · Братислава, Словаччина / Чернівці, Україна · віддалено')
+		$p('<strong>QA-інженерка (Manual + Automation)</strong> · Братислава, Словаччина · віддалено')
 		. $p('Тестую EdTech-платформу для вчителів, учнів і шкіл, платформу продажів для дилерів і двомовний маркетинговий сайт на WordPress. Веду весь цикл: аналіз вимог, тест-дизайн у TestRail, тестування на різних пристроях, регресію перед релізом і перевірки на продакшені.')
-		. $p('Пишу UI-тести на Playwright + TypeScript з інтеграцією в TestRail і CI, використовую AI-агентів, щоб швидше писати й рев’ювити тести та звіти. До IT три роки працювала в контролі якості на виробництві для постачальників Audi і Land Rover.')
+		. $p('Пишу UI-тести на Playwright + TypeScript з інтеграцією в TestRail і CI, використовую AI-агентів, щоб швидше писати й рев’ювити тести та звіти. До IT понад два роки працювала в контролі якості на виробництві для постачальників Audi і Land Rover.')
 		. $h2('Навички')
 		. $ul(array(
 			'Функціональне, регресійне, смоук- і дослідницьке тестування',
 			'Кросбраузерне тестування й тестування на пристроях (iOS Safari, Android, емуляція)',
 			'Локалізація та i18n (UA/EN)',
-			'Тестування API: REST, GraphQL, Postman',
+			'Тестування API: REST, Postman',
 			'Playwright, TypeScript, Page Object Model',
 			'Jira, TestRail (зокрема API), Confluence',
 			'SQL, DBeaver, Chrome DevTools, Git, GitHub Actions',
@@ -179,16 +179,16 @@ $pages['experience'] = $pair('page',
 		. $ul(array(
 			'Reported 219 bugs in Jira across 4 products, 59 of them High/Highest; 92% fixed and verified.',
 			'Wrote 1,600+ test cases in TestRail and logged 3,400+ results in 28 test runs; ran 12 post-release critical-path passes on dev and production.',
-			'Tested a national school contest website before launch (3D map, public voting with OTP login): 53 bugs in 7 working days.',
-			'Owned QA for a gamified campaign for schools: 323 test cases, desktop and mobile web (iOS Safari, Android, deep links), 31 bugs.',
-			'Tested the move of a WordPress marketing site from UA/EN to more locales: translation editor, language picker, linked translations.',
-			'Built a Playwright + TypeScript suite from scratch: 200+ tests in two languages, 159 TestRail cases linked, critical-path pass on production.',
+			'Tested a national school contest website before launch (3D map, public voting with OTP login): 53 bugs in 7 working days; prioritized the critical ones with the team, so the site launched on time.',
+			'Owned QA for a gamified campaign for schools: 326 test cases, desktop and mobile web (iOS Safari, Android, deep links), 31 bugs.',
+			'Tested the move of a WordPress marketing site from UA/EN to more locales on its translation platform: translation editor, language picker, linked translations. About 70 localization bugs so far; new languages already run on beta and dev.',
+			'Built a Playwright + TypeScript suite from scratch: 200+ tests in two languages, 159 TestRail cases linked. The post-release check now takes about 20 minutes instead of 1.5 hours by hand.',
 			'Set up AI-assisted QA in Claude Code (6 agents, 9 commands) and wrote 38 Confluence pages: test plan, automation strategy, release notes.',
 		))
 		. $h3('QA training and practice projects — Mate Academy · Sep 2024 – Mar 2026')
 		. $p('Manual testing of web and mobile apps, API testing in Postman, SQL, first Playwright tests.')
 		. $h3('Quality Control Specialist — Schnellecke Slovakia (Audi) · Apr 2024 – May 2025')
-		. $p('Cut reclamations from 10 to 3 per month through inspection to OEM standards.')
+		. $p('Cut customer quality claims from 10 to 3 per month through inspection to OEM standards.')
 		. $h3('Quality Control Specialist — IAC Group Slovakia (Land Rover) · Dec 2022 – Feb 2024')
 		. $p('Kept quality while output grew from 250 to 300 units per shift.')
 		. $h2('Education')
@@ -202,10 +202,10 @@ $pages['experience'] = $pair('page',
 		. $ul(array(
 			'Завела 219 багів у Jira в 4 продуктах, з них 59 High/Highest; 92% виправлені й перевірені.',
 			'Написала понад 1600 тест-кейсів у TestRail і внесла понад 3400 результатів у 28 ранах; провела 12 critical-path перевірок після релізів на dev і продакшені.',
-			'Тестувала сайт всеукраїнського шкільного конкурсу перед запуском (3D-карта, голосування з входом через OTP): 53 баги за 7 робочих днів.',
-			'Вела QA гейміфікованої акції для шкіл: 323 тест-кейси, десктоп і мобільний веб (iOS Safari, Android, deep links), 31 баг.',
-			'Тестувала перехід маркетингового сайту на WordPress з UA/EN на нові локалі: редактор перекладів, вибір мови, зв’язки між перекладами.',
-			'Створила з нуля набір тестів Playwright + TypeScript: понад 200 тестів двома мовами, 159 прив’язаних кейсів TestRail, critical-path перевірка на продакшені.',
+			'Тестувала сайт всеукраїнського шкільного конкурсу перед запуском (3D-карта, голосування з входом через OTP): 53 баги за 7 робочих днів; пріоритизувала з командою критичні, тож сайт запустився вчасно.',
+			'Вела QA гейміфікованої акції для шкіл: 326 тест-кейсів, десктоп і мобільний веб (iOS Safari, Android, deep links), 31 баг.',
+			'Тестувала перехід маркетингового сайту на WordPress з UA/EN на нові локалі на платформі перекладу сайту: редактор перекладів, вибір мови, зв’язки між перекладами. Близько 70 багів локалізації; нові мови вже працюють на beta і dev.',
+			'Створила з нуля набір тестів Playwright + TypeScript: понад 200 тестів двома мовами, 159 прив’язаних кейсів TestRail. Перевірка після релізу тепер займає близько 20 хвилин замість 1,5 години вручну.',
 			'Налаштувала AI-асистоване QA в Claude Code (6 агентів, 9 команд) і написала 38 сторінок у Confluence: тест-план, стратегію автоматизації, release notes.',
 		))
 		. $h3('Навчання та практичні проєкти з QA — Mate Academy · вересень 2024 – березень 2026')
