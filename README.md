@@ -12,7 +12,7 @@ A second, larger example shows the same approach on a bilingual WordPress site.
 ```bash
 npm ci
 npx playwright install chromium
-npm run test:site        # 34 tests, about 20 seconds
+npm run test:site        # 36 tests, about 20 seconds
 npm run report           # HTML report
 ```
 
