@@ -47,6 +47,22 @@ test.describe('Portfolio · navigation and links', () => {
     }
   });
 
+  test('contacts: LinkedIn, Telegram, email and GitHub, no phone number', async ({ portfolio, page }) => {
+    caseId({ en: 'C3206', uk: 'C4206' });
+
+    await portfolio.open();
+
+    const links = portfolio.social.getByRole('link');
+    await expect(links).toHaveCount(Object.keys(SOCIAL).length);
+    expect(await links.evaluateAll((as) => as.map((a) => a.getAttribute('data-social')))).toEqual(Object.keys(SOCIAL));
+    // mailto must not open an empty tab.
+    await expect(portfolio.social.locator('[data-social="email"]')).not.toHaveAttribute('target', /.+/);
+
+    await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
+    const text = await page.locator('body').innerText();
+    expect(text, 'no phone number in the page text').not.toMatch(/\+\d[\d\s().-]{8,}\d/);
+  });
+
   test('CV button downloads the PDF', async ({ portfolio, page, request }) => {
     caseId({ en: 'C3204', uk: 'C4204' });
 

@@ -26,8 +26,11 @@ export const CV_FILE_NAME = 'Alina_Kuliak_QA_CV.pdf';
 export const CARD_NUMBERS = ['01', '02', '03', '04', '05', '06'];
 export const STATS_COUNT = 4;
 
+/** Contact links in the order they appear. A phone number must never be published on the site. */
 export const SOCIAL = {
   linkedin: 'https://www.linkedin.com/in/alina-kuliak',
+  telegram: 'https://t.me/alina_kuliak',
+  email: 'mailto:alinakuliak@gmail.com',
   github: 'https://github.com/alina-kuliak',
 } as const;
 
