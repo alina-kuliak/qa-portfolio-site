@@ -141,7 +141,7 @@ $pages = array();
 $pages['home'] = $pair('page',
 	array('Home', 'home',
 		$p('<strong>QA Engineer (Manual + Automation)</strong> · Bratislava, Slovakia · remote')
-		. $p('At Flex Reality I tested an EdTech platform for teachers, pupils and schools, a dealer sales platform and a bilingual WordPress marketing site, covering the whole cycle: requirement analysis, test design in TestRail, cross-device testing, release regression and production checks.')
+		. $p('At Flex Reality I tested an EdTech platform for teachers, pupils and schools, a reseller sales portal and a bilingual WordPress marketing site, covering the whole cycle: requirement analysis, test design in TestRail, cross-device testing, release regression and production checks.')
 		. $p('I write Playwright + TypeScript UI tests integrated with TestRail and CI, and use AI agents to speed up test writing, review and reporting. Before IT I spent over two years in industrial quality control for Audi and Land Rover suppliers.')
 		. $h2('Skills')
 		. $ul(array(
@@ -153,11 +153,11 @@ $pages['home'] = $pair('page',
 			'Jira, TestRail (incl. API), Confluence',
 			'SQL, DBeaver, Chrome DevTools, Git, GitHub Actions',
 		), 'cv-skills')
-		. $p('This site is also a test object: its Playwright tests run on every change. ' . $link($github, 'Source code on GitHub') . '.')
+		. $p('This site is also a test object: its Playwright tests run nightly and on demand. ' . $link($github, 'Source code on GitHub') . '.')
 	),
 	array('Головна', 'golovna',
 		$p('<strong>QA-інженерка (Manual + Automation)</strong> · Братислава, Словаччина · віддалено')
-		. $p('У Flex Reality тестувала EdTech-платформу для вчителів, учнів і шкіл, платформу продажів для дилерів і двомовний маркетинговий сайт на WordPress. Вела весь цикл: аналіз вимог, тест-дизайн у TestRail, тестування на різних пристроях, регресію перед релізом і перевірки на продакшені.')
+		. $p('У Flex Reality тестувала EdTech-платформу для вчителів, учнів і шкіл, портал продажів для партнерів і двомовний маркетинговий сайт на WordPress. Вела весь цикл: аналіз вимог, тест-дизайн у TestRail, тестування на різних пристроях, регресію перед релізом і перевірки на продакшені.')
 		. $p('Пишу UI-тести на Playwright + TypeScript з інтеграцією в TestRail і CI, використовую AI-агентів, щоб швидше писати й рев’ювити тести та звіти. До IT понад два роки працювала в контролі якості на виробництві для постачальників Audi і Land Rover.')
 		. $h2('Навички')
 		. $ul(array(
@@ -169,7 +169,7 @@ $pages['home'] = $pair('page',
 			'Jira, TestRail (зокрема API), Confluence',
 			'SQL, DBeaver, Chrome DevTools, Git, GitHub Actions',
 		), 'cv-skills')
-		. $p('Цей сайт водночас є об’єктом тестування: його Playwright-тести запускаються після кожної зміни. ' . $link($github, 'Код на GitHub') . '.')
+		. $p('Цей сайт водночас є об’єктом тестування: його Playwright-тести запускаються щоночі й на вимогу. ' . $link($github, 'Код на GitHub') . '.')
 	)
 );
 
@@ -181,7 +181,7 @@ $pages['experience'] = $pair('page',
 			'Wrote 1,600+ test cases in TestRail and logged 3,400+ results in 28 test runs; ran 12 post-release critical-path passes on dev and production.',
 			'Tested a national school contest website before launch (3D map, public voting with OTP login): 53 bugs in 7 working days; prioritized the critical ones with the team, so the site launched on time.',
 			'Owned QA for a gamified campaign for schools: 326 test cases, desktop and mobile web (iOS Safari, Android, deep links), 31 bugs.',
-			'Tested the move of a WordPress marketing site from UA/EN to more locales on its translation platform: translation editor, language picker, linked translations. About 70 localization bugs; new languages reached beta and dev.',
+			'Tested the WordPress admin panel and content editing of a marketing site, and its move from UA/EN to more locales: translation editing right on the page via a shortcut and in the admin panel, language picker, linked translations. About 70 localization bugs.',
 			'Built a Playwright + TypeScript suite from scratch: 200+ tests in two languages, 159 TestRail cases linked. It cut the post-release check from 1.5 hours by hand to about 20 minutes.',
 			'Set up AI-assisted QA in Claude Code (6 agents, 9 commands) and wrote 38 Confluence pages: test plan, automation strategy, release notes.',
 		))
@@ -201,10 +201,10 @@ $pages['experience'] = $pair('page',
 		$h3('QA-інженерка — Flex Reality (EdTech) · квітень – грудень 2026')
 		. $ul(array(
 			'Завела 219 багів у Jira в 4 проєктах, з них 59 High/Highest; 92% виправлені й перевірені.',
-			'Написала понад 1600 тест-кейсів у TestRail і внесла понад 3400 результатів у 28 ранах; провела 12 critical-path перевірок після релізів на dev і продакшені.',
+			'Написала понад 1600 тест-кейсів у TestRail і внесла понад 3400 результатів у 28 тест-ранах; провела 12 critical-path перевірок після релізів на dev і продакшені.',
 			'Тестувала сайт всеукраїнського шкільного конкурсу перед запуском (3D-карта, голосування з входом через OTP): 53 баги за 7 робочих днів; пріоритизувала з командою критичні, тож сайт запустився вчасно.',
 			'Вела QA гейміфікованої акції для шкіл: 326 тест-кейсів, десктоп і мобільний веб (iOS Safari, Android, deep links), 31 баг.',
-			'Тестувала перехід маркетингового сайту на WordPress з UA/EN на нові локалі на платформі перекладу сайту: редактор перекладів, вибір мови, зв’язки між перекладами. Близько 70 багів локалізації; нові мови дійшли до beta і dev.',
+			'Тестувала адмін-панель WordPress і редагування контенту маркетингового сайту, а також його перехід з UA/EN на нові локалі: редагування перекладів прямо на сторінці через шорткат і в адмінці, вибір мови, зв’язки між перекладами. Близько 70 багів локалізації.',
 			'Створила з нуля набір тестів Playwright + TypeScript: понад 200 тестів двома мовами, 159 прив’язаних кейсів TestRail. Перевірка після релізу скоротилася з 1,5 години вручну до близько 20 хвилин.',
 			'Налаштувала AI-асистоване QA в Claude Code (6 агентів, 9 команд) і написала 38 сторінок у Confluence: тест-план, стратегію автоматизації, release notes.',
 		))
