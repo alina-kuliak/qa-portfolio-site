@@ -43,7 +43,7 @@ export const siteCatalog: Record<Locale, SiteStrings> = {
     ownerName: 'Alina Kuliak',
     nav: { skills: 'Skills', experience: 'Experience', projects: 'Projects', contact: 'Contact' },
     downloadCv: 'Download CV',
-    accentCard: '04',
+    accentCard: '01',
   },
   uk: {
     path: 'uk/',
@@ -53,6 +53,6 @@ export const siteCatalog: Record<Locale, SiteStrings> = {
     ownerName: 'Аліна Куляк',
     nav: { skills: 'Навички', experience: 'Досвід', projects: 'Проєкти', contact: 'Контакти' },
     downloadCv: 'Завантажити CV',
-    accentCard: '04',
+    accentCard: '01',
   },
 };
