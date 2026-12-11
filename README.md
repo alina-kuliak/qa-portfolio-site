@@ -4,7 +4,7 @@ My portfolio site (English / Ukrainian) and the Playwright + TypeScript tests th
 A second, larger example shows the same approach on a bilingual WordPress site.
 
 - **Site:** https://qa-company.site (published from `site/` by GitHub Pages after the tests pass)
-- **CV:** [site/assets/Alina_Kuliak_QA_CV.pdf](site/assets/Alina_Kuliak_QA_CV.pdf)
+- **CV:** [English](site/assets/Alina_Kuliak_QA_CV.pdf) · [Ukrainian](site/assets/Alina_Kuliak_QA_CV_uk.pdf)
 - **Other work:** [Qa-Portfolio](https://github.com/alina-kuliak/Qa-Portfolio): test cases, bug reports, API tests, SQL
 
 ## Quick start

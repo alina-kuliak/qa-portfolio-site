@@ -1,4 +1,4 @@
-import { SECTION_IDS, SOCIAL, CV_FILE_NAME, CV_PATH } from '../../lib/site/catalog';
+import { SECTION_IDS, SOCIAL } from '../../lib/site/catalog';
 import { caseId } from '../../lib/testrail';
 import { expect, test } from './fixtures';
 
@@ -63,7 +63,7 @@ test.describe('Portfolio · navigation and links', () => {
     expect(text, 'no phone number in the page text').not.toMatch(/\+\d[\d\s().-]{8,}\d/);
   });
 
-  test('CV button downloads the PDF', async ({ portfolio, page, request }) => {
+  test('CV button downloads the PDF in the page language', async ({ portfolio, page, request }) => {
     caseId({ en: 'C3204', uk: 'C4204' });
 
     await portfolio.open();
@@ -71,9 +71,9 @@ test.describe('Portfolio · navigation and links', () => {
 
     const downloadPromise = page.waitForEvent('download');
     await portfolio.cvButton.click();
-    expect((await downloadPromise).suggestedFilename()).toBe(CV_FILE_NAME);
+    expect((await downloadPromise).suggestedFilename()).toBe(portfolio.strings.cvFile);
 
-    const response = await request.get(CV_PATH);
+    const response = await request.get(`assets/${portfolio.strings.cvFile}`);
     expect(response.status()).toBe(200);
     expect(response.headers()['content-type']).toContain('application/pdf');
   });

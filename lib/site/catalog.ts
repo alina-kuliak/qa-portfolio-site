@@ -17,12 +17,12 @@ export interface SiteStrings {
   ownerName: string;
   nav: Record<SectionId, string>;
   downloadCv: string;
+  /** CV PDF in this language, in site/assets/. Its version for the site has no phone number. */
+  cvFile: string;
   /** Number of the card highlighted with the accent colour. */
   accentCard: string;
 }
 
-export const CV_PATH = 'assets/Alina_Kuliak_QA_CV.pdf';
-export const CV_FILE_NAME = 'Alina_Kuliak_QA_CV.pdf';
 export const CARD_NUMBERS = ['01', '02', '03', '04', '05', '06'];
 export const STATS_COUNT = 4;
 
@@ -43,6 +43,7 @@ export const siteCatalog: Record<Locale, SiteStrings> = {
     ownerName: 'Alina Kuliak',
     nav: { skills: 'Skills', experience: 'Experience', projects: 'Projects', contact: 'Contact' },
     downloadCv: 'Download CV',
+    cvFile: 'Alina_Kuliak_QA_CV.pdf',
     accentCard: '01',
   },
   uk: {
@@ -53,6 +54,7 @@ export const siteCatalog: Record<Locale, SiteStrings> = {
     ownerName: 'Аліна Куляк',
     nav: { skills: 'Навички', experience: 'Досвід', projects: 'Проєкти', contact: 'Контакти' },
     downloadCv: 'Завантажити CV',
+    cvFile: 'Alina_Kuliak_QA_CV_uk.pdf',
     accentCard: '01',
   },
 };
