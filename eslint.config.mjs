@@ -11,6 +11,17 @@ export default tseslint.config(
     languageOptions: { globals: { process: 'readonly', console: 'readonly', URL: 'readonly' } },
   },
   {
+    // Site script: a classic browser script; THREE comes from the deferred three.min.js before it.
+    files: ['site/js/**/*.js'],
+    languageOptions: {
+      sourceType: 'script',
+      globals: Object.fromEntries(
+        ['window', 'document', 'matchMedia', 'devicePixelRatio', 'innerWidth', 'innerHeight', 'scrollY', 'addEventListener',
+          'requestAnimationFrame', 'performance', 'IntersectionObserver', 'THREE'].map((name) => [name, 'readonly']),
+      ),
+    },
+  },
+  {
     files: ['tests/**/*.ts'],
     ...playwright.configs['flat/recommended'],
     rules: {

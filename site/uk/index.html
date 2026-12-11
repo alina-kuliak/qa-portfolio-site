@@ -16,9 +16,12 @@
   <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="../js/main.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти до змісту</a>
+  <canvas id="qa-bg" aria-hidden="true"></canvas>
 
   <header class="site-header" data-testid="site-header">
     <div class="container">
@@ -45,6 +48,7 @@
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
+      <div id="hero-3d" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-head">
           <figure class="portrait" data-testid="portrait">
@@ -64,61 +68,61 @@
       </div>
       <div class="container">
         <ul class="stats" data-testid="stats" aria-label="У цифрах, квітень – грудень 2026">
-          <li><strong>219</strong> <span>багів заведено, 92% виправлені й перевірені</span></li>
-          <li><strong>1600+</strong> <span>тест-кейсів написано в TestRail</span></li>
-          <li><strong>2400+</strong> <span>тестів пройдено у 28 тест-ранах</span></li>
-          <li><strong>200+</strong> <span>тестів Playwright, створених разом із Claude</span></li>
+          <li style="--fill: 92%"><strong data-count="219">219</strong> <span>багів заведено, 92% виправлені й перевірені</span></li>
+          <li><strong data-count="1600" data-suffix="+">1600+</strong> <span>тест-кейсів написано в TestRail</span></li>
+          <li><strong data-count="2400" data-suffix="+">2400+</strong> <span>тестів пройдено у 28 тест-ранах</span></li>
+          <li><strong data-count="200" data-suffix="+">200+</strong> <span>тестів Playwright, створених разом із Claude</span></li>
         </ul>
       </div>
     </section>
 
     <section class="section-alt" id="skills" aria-labelledby="skills-title">
       <div class="container">
-        <h2 class="section-title" id="skills-title">Що я тестувала</h2>
-        <p class="section-intro">Проєкти, які я тестувала: навчальна платформа та її мобільний застосунок, портал продажів для партнерів і багатомовний маркетинговий сайт.</p>
+        <h2 class="section-title reveal" id="skills-title">Що я тестувала</h2>
+        <p class="section-intro reveal">Проєкти, які я тестувала: навчальна платформа та її мобільний застосунок, портал продажів для партнерів і багатомовний маркетинговий сайт.</p>
         <ol class="cards" data-testid="cards">
-          <li class="card card-accent">
+          <li class="card card-accent reveal">
             <span class="card-number">01</span>
             <h3>Веб і мобільний веб</h3>
             <p>Функціональне, кросбраузерне тестування й тестування на пристроях для вебзастосунків і сайтів на десктопі й мобільних: iOS Safari, Android, адаптив від 375 до 1440 px, deep links.</p>
           </li>
-          <li class="card">
+          <li class="card reveal">
             <span class="card-number">02</span>
             <h3>WordPress і контент</h3>
             <p>Адмін-панель WordPress і редагування контенту: сторінки, форми заявок і редиректи. Кожна сторінка маркетингового сайту покрита тест-кейсами UA і EN (994), регресія після повного рефакторингу теми, інструкції з адмінки й перекладів для контент-команди.</p>
           </li>
-          <li class="card">
+          <li class="card reveal">
             <span class="card-number">03</span>
             <h3>Локалізація</h3>
             <p>Переклади, перемикачі мови, зв’язані сторінки й нові локалі. Редагування перекладів прямо на сторінці через шорткат і в адмінці. Близько 70 знайдених багів локалізації.</p>
           </li>
-          <li class="card">
+          <li class="card reveal">
             <span class="card-number">04</span>
             <h3>Тест-дизайн і релізи</h3>
             <p>Понад 1600 тест-кейсів і чек-листи. Регресія перед кожним релізом: тести обирала за модулями, яких зміни торкаються найбільше; 12 critical-path перевірок після релізів на dev і продакшені; release notes для 11 версій.</p>
           </li>
-          <li class="card">
+          <li class="card reveal">
             <span class="card-number">05</span>
             <h3>Автоматизація</h3>
             <p>Playwright + TypeScript, Page Object Model, фікстури; результати йдуть у TestRail за ID кейсу. Перевірка після релізу скоротилася з 1,5 години вручну до близько 20 хвилин.</p>
           </li>
-          <li class="card">
+          <li class="card reveal">
             <span class="card-number">06</span>
             <h3>QA з AI-агентами</h3>
             <p>Власний робочий процес у Claude Code: 6 агентів, 9 команд і 3 скіли, які пишуть і рев’юять тести, запускають їх, розбирають падіння й синхронізують результати з TestRail.</p>
           </li>
         </ol>
-        <p class="section-intro cards-note">Також тестувала: нативні мобільні застосунки на iOS і Android · десктопні застосунки</p>
+        <p class="section-intro cards-note reveal">Також тестувала: нативні мобільні застосунки на iOS і Android · десктопні застосунки</p>
       </div>
     </section>
 
     <section id="experience" aria-labelledby="experience-title">
       <div class="container">
-        <h2 class="section-title" id="experience-title">Досвід</h2>
-        <p class="section-intro">Комерційний досвід у QA з квітня по грудень 2026, до того навчання QA, понад два роки контролю якості на виробництві й адміністрування готелю.</p>
+        <h2 class="section-title reveal" id="experience-title">Досвід</h2>
+        <p class="section-intro reveal">Комерційний досвід у QA з квітня по грудень 2026, до того навчання QA, понад два роки контролю якості на виробництві й адміністрування готелю.</p>
         <ol class="timeline" data-testid="timeline">
-          <li class="job">
-            <div class="job-meta">квітень – грудень 2026<br>віддалено</div>
+          <li class="job reveal">
+            <div class="job-meta"><span class="date">квітень – грудень 2026</span>віддалено</div>
             <div>
               <h3>QA Engineer</h3>
               <p class="org">Flex Reality (EdTech)</p>
@@ -130,8 +134,8 @@
               </ul>
             </div>
           </li>
-          <li class="job">
-            <div class="job-meta">вересень 2024 – березень 2026</div>
+          <li class="job reveal">
+            <div class="job-meta"><span class="date">вересень 2024 – березень 2026</span></div>
             <div>
               <h3>Навчання та практичні проєкти з QA</h3>
               <p class="org">Mate Academy</p>
@@ -140,8 +144,8 @@
               </ul>
             </div>
           </li>
-          <li class="job">
-            <div class="job-meta">квітень 2024 – травень 2025<br>Братислава</div>
+          <li class="job reveal">
+            <div class="job-meta"><span class="date">квітень 2024 – травень 2025</span>Братислава</div>
             <div>
               <h3>Спеціалістка з контролю якості</h3>
               <p class="org">Schnellecke Slovakia (двері Audi)</p>
@@ -151,8 +155,8 @@
               </ul>
             </div>
           </li>
-          <li class="job">
-            <div class="job-meta">грудень 2022 – лютий 2024<br>Лозорно</div>
+          <li class="job reveal">
+            <div class="job-meta"><span class="date">грудень 2022 – лютий 2024</span>Лозорно</div>
             <div>
               <h3>Спеціалістка з контролю якості</h3>
               <p class="org">IAC Group Slovakia (шкіряні підлокітники Land Rover)</p>
@@ -162,8 +166,8 @@
               </ul>
             </div>
           </li>
-          <li class="job">
-            <div class="job-meta">червень 2019 – березень 2022<br>Україна</div>
+          <li class="job reveal">
+            <div class="job-meta"><span class="date">червень 2019 – березень 2022</span>Україна</div>
             <div>
               <h3>Адміністраторка готелю</h3>
               <p class="org">George Park</p>
@@ -179,20 +183,26 @@
 
     <section class="section-alt" id="projects" aria-labelledby="projects-title">
       <div class="container">
-        <h2 class="section-title" id="projects-title">Проєкти</h2>
-        <p class="section-intro">Відкритий код, який можна запустити.</p>
+        <h2 class="section-title reveal" id="projects-title">Проєкти</h2>
+        <p class="section-intro reveal">Відкритий код, який можна запустити.</p>
         <ul class="projects" data-testid="projects">
-          <li class="project">
-            <h3>Цей сайт і його тести</h3>
-            <p>Двомовний сайт-портфоліо і двомовне демо на WordPress, обидва з тестами на Playwright + TypeScript. Тести сайту перевіряють мови, навігацію, мобільну верстку й доступність (WCAG 2.1 AA) і запускаються в CI після кожної зміни; тести WordPress — щоночі.</p>
-            <ul class="tags"><li>Playwright</li><li>TypeScript</li><li>WordPress</li><li>i18n</li><li>CI</li></ul>
-            <a class="btn btn-ghost btn-small" href="https://github.com/alina-kuliak/qa-portfolio-site" target="_blank" rel="noopener noreferrer">Код на GitHub</a>
+          <li class="project reveal">
+            <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+            <div class="body">
+              <h3>Цей сайт і його тести</h3>
+              <p>Двомовний сайт-портфоліо і двомовне демо на WordPress, обидва з тестами на Playwright + TypeScript. Тести сайту перевіряють мови, навігацію, мобільну верстку й доступність (WCAG 2.1 AA) і запускаються в CI після кожної зміни; тести WordPress — щоночі.</p>
+              <ul class="tags"><li>Playwright</li><li>TypeScript</li><li>WordPress</li><li>i18n</li><li>CI</li></ul>
+              <a class="btn btn-ghost btn-small" href="https://github.com/alina-kuliak/qa-portfolio-site" target="_blank" rel="noopener noreferrer">Код на GitHub</a>
+            </div>
           </li>
-          <li class="project">
-            <h3>QA-портфоліо</h3>
-            <p>Тест-кейси, чек-листи, баг-репорти, тести API в Postman, завдання з SQL і сертифікати з навчання.</p>
-            <ul class="tags"><li>Тест-кейси</li><li>Баг-репорти</li><li>Postman</li><li>SQL</li><li>Mobile</li></ul>
-            <a class="btn btn-ghost btn-small" href="https://github.com/alina-kuliak/Qa-Portfolio" target="_blank" rel="noopener noreferrer">Відкрити портфоліо</a>
+          <li class="project reveal">
+            <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><b style="--p: 80%"></b></div>
+            <div class="body">
+              <h3>QA-портфоліо</h3>
+              <p>Тест-кейси, чек-листи, баг-репорти, тести API в Postman, завдання з SQL і сертифікати з навчання.</p>
+              <ul class="tags"><li>Тест-кейси</li><li>Баг-репорти</li><li>Postman</li><li>SQL</li><li>Mobile</li></ul>
+              <a class="btn btn-ghost btn-small" href="https://github.com/alina-kuliak/Qa-Portfolio" target="_blank" rel="noopener noreferrer">Відкрити портфоліо</a>
+            </div>
           </li>
         </ul>
       </div>
@@ -200,7 +210,7 @@
 
     <section id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <div class="contact-box">
+        <div class="contact-box reveal">
           <div>
             <h2 class="section-title" id="contact-title">Поговорімо</h2>
             <p>Шукаю віддалену роботу QA Engineer. Напишіть мені в LinkedIn, Telegram або на пошту.</p>

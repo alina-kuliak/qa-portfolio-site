@@ -16,9 +16,12 @@
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="qa-bg" aria-hidden="true"></canvas>
 
   <header class="site-header" data-testid="site-header">
     <div class="container">
@@ -45,6 +48,7 @@
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
+      <div id="hero-3d" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-head">
           <figure class="portrait" data-testid="portrait">
@@ -64,61 +68,61 @@
       </div>
       <div class="container">
         <ul class="stats" data-testid="stats" aria-label="In numbers, April to December 2026">
-          <li><strong>219</strong> <span>bugs reported, 92% fixed and verified</span></li>
-          <li><strong>1,600+</strong> <span>test cases written in TestRail</span></li>
-          <li><strong>2,400+</strong> <span>tests run in 28 test runs</span></li>
-          <li><strong>200+</strong> <span>Playwright tests, built with Claude</span></li>
+          <li style="--fill: 92%"><strong data-count="219">219</strong> <span>bugs reported, 92% fixed and verified</span></li>
+          <li><strong data-count="1600" data-suffix="+">1,600+</strong> <span>test cases written in TestRail</span></li>
+          <li><strong data-count="2400" data-suffix="+">2,400+</strong> <span>tests run in 28 test runs</span></li>
+          <li><strong data-count="200" data-suffix="+">200+</strong> <span>Playwright tests, built with Claude</span></li>
         </ul>
       </div>
     </section>
 
     <section class="section-alt" id="skills" aria-labelledby="skills-title">
       <div class="container">
-        <h2 class="section-title" id="skills-title">What I tested</h2>
-        <p class="section-intro">Projects I tested: a learning platform and its mobile app, a reseller sales portal and a multilingual marketing site.</p>
+        <h2 class="section-title reveal" id="skills-title">What I tested</h2>
+        <p class="section-intro reveal">Projects I tested: a learning platform and its mobile app, a reseller sales portal and a multilingual marketing site.</p>
         <ol class="cards" data-testid="cards">
-          <li class="card card-accent">
+          <li class="card card-accent reveal">
             <span class="card-number">01</span>
             <h3>Web and mobile web</h3>
             <p>Functional, cross-browser and cross-device testing of web apps and sites on desktop and mobile: iOS Safari, Android, responsive layout from 375 to 1440 px, deep links.</p>
           </li>
-          <li class="card">
+          <li class="card reveal">
             <span class="card-number">02</span>
             <h3>WordPress and content</h3>
             <p>WordPress admin panel and content editing: pages, lead forms and redirects. Every page of a marketing site covered in UA and EN (994 test cases), regression after a full theme refactor, admin and translation guides for the content team.</p>
           </li>
-          <li class="card">
+          <li class="card reveal">
             <span class="card-number">03</span>
             <h3>Localization</h3>
             <p>Translations, language switchers, linked pages and new locales. Translation editing right on the page via a shortcut and in the admin panel. About 70 localization bugs found.</p>
           </li>
-          <li class="card">
+          <li class="card reveal">
             <span class="card-number">04</span>
             <h3>Test design and releases</h3>
             <p>1,600+ test cases and checklists. Regression before every release, with tests chosen by the modules the changes affect most; 12 post-release critical-path passes on dev and production; release notes for 11 versions.</p>
           </li>
-          <li class="card">
+          <li class="card reveal">
             <span class="card-number">05</span>
             <h3>Test automation</h3>
             <p>Playwright + TypeScript, Page Object Model, fixtures; results sent to TestRail by case ID. The post-release check went from 1.5 hours by hand to about 20 minutes.</p>
           </li>
-          <li class="card">
+          <li class="card reveal">
             <span class="card-number">06</span>
             <h3>AI-assisted QA</h3>
             <p>My own Claude Code workflow: 6 agents, 9 commands and 3 skills that write and review tests, run them, triage failures and sync results to TestRail.</p>
           </li>
         </ol>
-        <p class="section-intro cards-note">Also tested: native mobile apps on iOS and Android · desktop apps</p>
+        <p class="section-intro cards-note reveal">Also tested: native mobile apps on iOS and Android · desktop apps</p>
       </div>
     </section>
 
     <section id="experience" aria-labelledby="experience-title">
       <div class="container">
-        <h2 class="section-title" id="experience-title">Experience</h2>
-        <p class="section-intro">Commercial QA from April to December 2026, before that QA training, over two years of industrial quality control and hotel administration.</p>
+        <h2 class="section-title reveal" id="experience-title">Experience</h2>
+        <p class="section-intro reveal">Commercial QA from April to December 2026, before that QA training, over two years of industrial quality control and hotel administration.</p>
         <ol class="timeline" data-testid="timeline">
-          <li class="job">
-            <div class="job-meta">Apr 2026 – Dec 2026<br>Remote</div>
+          <li class="job reveal">
+            <div class="job-meta"><span class="date">Apr 2026 – Dec 2026</span>Remote</div>
             <div>
               <h3>QA Engineer</h3>
               <p class="org">Flex Reality (EdTech)</p>
@@ -130,8 +134,8 @@
               </ul>
             </div>
           </li>
-          <li class="job">
-            <div class="job-meta">Sep 2024 – Mar 2026</div>
+          <li class="job reveal">
+            <div class="job-meta"><span class="date">Sep 2024 – Mar 2026</span></div>
             <div>
               <h3>QA training and practice projects</h3>
               <p class="org">Mate Academy</p>
@@ -140,8 +144,8 @@
               </ul>
             </div>
           </li>
-          <li class="job">
-            <div class="job-meta">Apr 2024 – May 2025<br>Bratislava</div>
+          <li class="job reveal">
+            <div class="job-meta"><span class="date">Apr 2024 – May 2025</span>Bratislava</div>
             <div>
               <h3>Quality Control Specialist</h3>
               <p class="org">Schnellecke Slovakia (Audi car doors)</p>
@@ -151,8 +155,8 @@
               </ul>
             </div>
           </li>
-          <li class="job">
-            <div class="job-meta">Dec 2022 – Feb 2024<br>Lozorno</div>
+          <li class="job reveal">
+            <div class="job-meta"><span class="date">Dec 2022 – Feb 2024</span>Lozorno</div>
             <div>
               <h3>Quality Control Specialist</h3>
               <p class="org">IAC Group Slovakia (Land Rover leather armrests)</p>
@@ -162,8 +166,8 @@
               </ul>
             </div>
           </li>
-          <li class="job">
-            <div class="job-meta">Jun 2019 – Mar 2022<br>Ukraine</div>
+          <li class="job reveal">
+            <div class="job-meta"><span class="date">Jun 2019 – Mar 2022</span>Ukraine</div>
             <div>
               <h3>Hotel Administrator</h3>
               <p class="org">George Park</p>
@@ -179,20 +183,26 @@
 
     <section class="section-alt" id="projects" aria-labelledby="projects-title">
       <div class="container">
-        <h2 class="section-title" id="projects-title">Projects</h2>
-        <p class="section-intro">Public code you can open and run.</p>
+        <h2 class="section-title reveal" id="projects-title">Projects</h2>
+        <p class="section-intro reveal">Public code you can open and run.</p>
         <ul class="projects" data-testid="projects">
-          <li class="project">
-            <h3>This site and its tests</h3>
-            <p>A bilingual portfolio site and a bilingual WordPress demo, both tested with Playwright + TypeScript. The site suite checks languages, navigation, mobile layout and accessibility (WCAG 2.1 AA) and runs in CI on every change; the WordPress suite runs nightly.</p>
-            <ul class="tags"><li>Playwright</li><li>TypeScript</li><li>WordPress</li><li>i18n</li><li>CI</li></ul>
-            <a class="btn btn-ghost btn-small" href="https://github.com/alina-kuliak/qa-portfolio-site" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+          <li class="project reveal">
+            <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+            <div class="body">
+              <h3>This site and its tests</h3>
+              <p>A bilingual portfolio site and a bilingual WordPress demo, both tested with Playwright + TypeScript. The site suite checks languages, navigation, mobile layout and accessibility (WCAG 2.1 AA) and runs in CI on every change; the WordPress suite runs nightly.</p>
+              <ul class="tags"><li>Playwright</li><li>TypeScript</li><li>WordPress</li><li>i18n</li><li>CI</li></ul>
+              <a class="btn btn-ghost btn-small" href="https://github.com/alina-kuliak/qa-portfolio-site" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+            </div>
           </li>
-          <li class="project">
-            <h3>QA portfolio</h3>
-            <p>Test cases, checklists, bug reports, API tests in Postman, SQL tasks and certificates from QA training.</p>
-            <ul class="tags"><li>Test cases</li><li>Bug reports</li><li>Postman</li><li>SQL</li><li>Mobile</li></ul>
-            <a class="btn btn-ghost btn-small" href="https://github.com/alina-kuliak/Qa-Portfolio" target="_blank" rel="noopener noreferrer">Open portfolio</a>
+          <li class="project reveal">
+            <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><b style="--p: 80%"></b></div>
+            <div class="body">
+              <h3>QA portfolio</h3>
+              <p>Test cases, checklists, bug reports, API tests in Postman, SQL tasks and certificates from QA training.</p>
+              <ul class="tags"><li>Test cases</li><li>Bug reports</li><li>Postman</li><li>SQL</li><li>Mobile</li></ul>
+              <a class="btn btn-ghost btn-small" href="https://github.com/alina-kuliak/Qa-Portfolio" target="_blank" rel="noopener noreferrer">Open portfolio</a>
+            </div>
           </li>
         </ul>
       </div>
@@ -200,7 +210,7 @@
 
     <section id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <div class="contact-box">
+        <div class="contact-box reveal">
           <div>
             <h2 class="section-title" id="contact-title">Let’s talk</h2>
             <p>Open to remote QA Engineer roles. Write to me on LinkedIn, Telegram or by email.</p>
